@@ -2,9 +2,10 @@ const $ = (id) => document.getElementById(id);
 const pct = (n, d = 2) => `${(n * 100).toFixed(d)}%`, whole = (n) => n.toLocaleString("en-US");
 const value = (id) => ($(id).value.trim() === "" ? NaN : Number($(id).value));
 
+const FIELDS = ["visitorsA", "ordersA", "visitorsB", "ordersB"], numbers = () => Object.fromEntries(FIELDS.map((id) => [id, value(id)]));
 function showTest() {
-  const r = ABTest.compare(Object.fromEntries(["visitorsA", "ordersA", "visitorsB", "ordersB"].map((id) => [id, value(id)])));
-  $("bars").hidden = !!r.error;
+  const r = ABTest.compare(numbers());
+  $("bars").hidden = $("share").hidden = !!r.error;
   $("answer").dataset.verdict = r.error ? "none" : r.verdict;
   if (r.error) { $("verdict").textContent = "Check the numbers"; $("why").textContent = r.error; return; }
   const points = (n) => `${n >= 0 ? "+" : "−"}${Math.abs(n * 100).toFixed(2)}`;
@@ -28,4 +29,16 @@ function showPlan() {
 }
 $("test").addEventListener("input", showTest); $("test").addEventListener("submit", (e) => e.preventDefault());
 $("rate").addEventListener("input", showPlan); $("lift").addEventListener("input", showPlan);
-showTest(); showPlan();
+function openShared() {
+  const shared = ABTest.fromHash(location.hash);
+  if (shared) for (const id of FIELDS) $(id).value = shared[id];
+  showTest();
+}
+$("share").addEventListener("click", async () => {
+  const link = location.href.split("#")[0] + ABTest.toHash(numbers()), label = "Copy a link to this result";
+  history.replaceState(null, "", link);
+  try { await navigator.clipboard.writeText(link); $("share").textContent = "Link copied"; } catch { $("share").textContent = "Copy the link from the address bar"; }
+  setTimeout(() => { $("share").textContent = label; }, 2200);
+});
+addEventListener("hashchange", openShared);
+openShared(); showPlan();

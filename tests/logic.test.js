@@ -1,5 +1,5 @@
 const test = require("node:test"), assert = require("node:assert/strict");
-const { normal, compare, visitorsNeeded } = require("../logic.js");
+const { normal, compare, visitorsNeeded, toHash, fromHash } = require("../logic.js");
 const near = (value, wanted, gap) => assert.ok(Math.abs(value - wanted) < gap, `${value} should be near ${wanted}`);
 const run = (visitorsA, ordersA, visitorsB, ordersB) => compare({ visitorsA, ordersA, visitorsB, ordersB });
 
@@ -26,3 +26,11 @@ test("impossible numbers are refused", () => {
 });
 test("going from 5% to 6% needs about 8,160 visitors per version", () => near(visitorsNeeded(0.05, 0.2), 8158, 6));
 test("no useful answer for an impossible target", () => assert.equal(visitorsNeeded(0.6, 1), null));
+test("a shared link opens on the same numbers", () => {
+  const input = { visitorsA: 2400, ordersA: 96, visitorsB: 2380, ordersB: 131 };
+  assert.equal(toHash(input), "#a=2400,96&b=2380,131");
+  assert.deepEqual(fromHash(toHash(input)), input);
+});
+test("a damaged link is ignored", () => {
+  for (const bad of ["", "#a=1,2", "#a=x,1&b=2,3", "#a=1,2&b=3,4<script>"]) assert.equal(fromHash(bad), null);
+});

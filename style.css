@@ -15,6 +15,7 @@ input{width:100%;margin-top:4px;padding:12px 14px;border:1.5px solid #9dbdb0;bor
 .answer[data-verdict=B] h2,.answer[data-verdict=A] h2{color:#ffc9ad}
 .bars{display:grid;gap:12px;margin-top:28px}.bars div{display:grid;grid-template-columns:24px 1fr 84px;align-items:center;gap:14px;color:#fff;font-size:20px;font-weight:700}.bars b{text-align:right}
 .bars i{height:34px;border-radius:6px;background:#a5b7cf;transform:scaleX(var(--w,0));transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}#barB{background:#ffc9ad}
+button{margin-top:28px;padding:12px 20px;border:1.5px solid #ffc9ad;border-radius:6px;background:none;color:#ffc9ad;font:inherit;font-weight:600;font-size:16px;cursor:pointer}button:hover{background:#ffc9ad;color:#1b2a41}.answer :focus-visible{outline-color:#fff}
 .plan{margin-top:52px}.plan h2{font-size:32px}.plan p{margin-top:14px}.ask{font-size:21px;line-height:2.1}.ask label{white-space:nowrap}.ask input{display:inline-block;width:92px;margin:0 4px 0 0;padding:6px 10px;font-size:20px}
 #need b{color:var(--ink);font-size:24px}
 footer{margin-top:48px;font-size:15px}a{color:var(--ink)}

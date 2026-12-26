@@ -36,6 +36,15 @@
     return Math.ceil(((1.959964 + 0.841621) ** 2 * (rate * (1 - rate) + target * (1 - target))) / (target - rate) ** 2);
   }
 
-  const api = { normal, compare, visitorsNeeded };
+  /* A test as the end of a web address, and back: #a=2400,96&b=2380,131 */
+  const toHash = ({ visitorsA, ordersA, visitorsB, ordersB }) => `#a=${visitorsA},${ordersA}&b=${visitorsB},${ordersB}`;
+  function fromHash(hash) {
+    const found = /^#a=(\d{1,12}),(\d{1,12})&b=(\d{1,12}),(\d{1,12})$/.exec(hash);
+    if (!found) return null;
+    const [visitorsA, ordersA, visitorsB, ordersB] = found.slice(1).map(Number);
+    return { visitorsA, ordersA, visitorsB, ordersB };
+  }
+
+  const api = { normal, compare, visitorsNeeded, toHash, fromHash };
   if (typeof module !== "undefined") module.exports = api; else root.ABTest = api;
 })(globalThis);
