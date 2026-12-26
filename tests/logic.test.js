@@ -1,5 +1,5 @@
 const test = require("node:test"), assert = require("node:assert/strict");
-const { normal, compare, visitorsNeeded, toHash, fromHash } = require("../logic.js");
+const { normal, compare, visitorsNeeded, testDays, toHash, fromHash } = require("../logic.js");
 const near = (value, wanted, gap) => assert.ok(Math.abs(value - wanted) < gap, `${value} should be near ${wanted}`);
 const run = (visitorsA, ordersA, visitorsB, ordersB) => compare({ visitorsA, ordersA, visitorsB, ordersB });
 
@@ -33,4 +33,10 @@ test("a shared link opens on the same numbers", () => {
 });
 test("a damaged link is ignored", () => {
   for (const bad of ["", "#a=1,2", "#a=x,1&b=2,3", "#a=1,2&b=3,4<script>"]) assert.equal(fromHash(bad), null);
+});
+test("the length of a test counts both versions and rounds up", () => {
+  assert.equal(testDays(1000, 500), 4);
+  assert.equal(testDays(1001, 500), 5);
+  assert.equal(testDays(1000, 0), null);
+  assert.equal(testDays(null, 500), null);
 });

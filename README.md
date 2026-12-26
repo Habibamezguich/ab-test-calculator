@@ -11,7 +11,7 @@ Two pages never convert at exactly the same rate. This calculator says whether t
 ## What it answers
 
 - **After a test:** did A or B win, is it still open, or is it too early to say?
-- **Before a test:** how many visitors do you need to notice the improvement you hope for?
+- **Before a test:** how many visitors do you need to notice the improvement you hope for, and how many days will that take?
 
 "Copy a link to this result" gives you a link that opens on the same numbers, to share with your team.
 
