@@ -15,6 +15,9 @@
     return "";
   }
 
+  /* True when a half and half split would almost never give these visitor numbers (below 0.1%). */
+  const uneven = (nA, nB) => 2 * (1 - normal(Math.abs(nA - nB) / Math.sqrt(nA + nB))) < 0.001;
+
   /* Two-sided test on two conversion rates, with a 95% range for the difference. */
   function compare(input) {
     const error = problem(input);
@@ -26,7 +29,7 @@
     const margin = 1.96 * Math.sqrt((a * (1 - a)) / nA + (b * (1 - b)) / nB);
     const few = Math.min(cA, cB, nA - cA, nB - cB) < 10;
     const sure = !few && chance < 0.05;
-    return { a, b, lift: a ? (b - a) / a : null, chance, low: b - a - margin, high: b - a + margin, few, verdict: few ? "early" : sure ? (b > a ? "B" : "A") : "open" };
+    return { a, b, lift: a ? (b - a) / a : null, chance, low: b - a - margin, high: b - a + margin, few, uneven: uneven(nA, nB), verdict: few ? "early" : sure ? (b > a ? "B" : "A") : "open" };
   }
 
   /* Visitors needed per version to notice a given change: 95% confidence, 80% power. */

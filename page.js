@@ -6,6 +6,7 @@ const FIELDS = ["visitorsA", "ordersA", "visitorsB", "ordersB"], numbers = () =>
 function showTest() {
   const r = ABTest.compare(numbers());
   $("bars").hidden = $("share").hidden = !!r.error;
+  $("split").hidden = !r.uneven;
   $("answer").dataset.verdict = r.error ? "none" : r.verdict;
   if (r.error) { $("verdict").textContent = "Check the numbers"; $("why").textContent = r.error; return; }
   const points = (n) => `${n >= 0 ? "+" : "−"}${Math.abs(n * 100).toFixed(2)}`;
@@ -16,6 +17,7 @@ function showTest() {
     : r.verdict === "open"
       ? `If both versions were equal, you would still see a gap this big ${luck} of the time. ${range} Keep the test running, or accept that they perform alike.`
       : `If both versions were equal, you would see a gap this big only ${luck} of the time. ${range}`;
+  $("split").textContent = r.uneven ? `Check your setup first: A had ${whole(value("visitorsA"))} visitors and B had ${whole(value("visitorsB"))}. If you planned half each, a gap like this is almost never luck, and the result may be wrong.` : "";
   const top = Math.max(r.a, r.b) || 1;
   $("barA").style.setProperty("--w", r.a / top); $("barB").style.setProperty("--w", r.b / top);
   $("rateA").textContent = pct(r.a); $("rateB").textContent = pct(r.b);

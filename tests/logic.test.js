@@ -40,3 +40,9 @@ test("the length of a test counts both versions and rounds up", () => {
   assert.equal(testDays(1000, 0), null);
   assert.equal(testDays(null, 500), null);
 });
+test("a broken half and half split is noticed, a normal one is not", () => {
+  const run = (visitorsA, visitorsB) => compare({ visitorsA, ordersA: 100, visitorsB, ordersB: 100 }).uneven;
+  assert.equal(run(2400, 2380), false);
+  assert.equal(run(5000, 5200), false);
+  assert.equal(run(3000, 2400), true);
+});
