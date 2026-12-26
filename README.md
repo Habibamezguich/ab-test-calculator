@@ -1,5 +1,7 @@
 # Did version B really win?
 
+[![tests](https://github.com/Habibamezguich/ab-test-calculator/actions/workflows/tests.yml/badge.svg)](https://github.com/Habibamezguich/ab-test-calculator/actions/workflows/tests.yml)
+
 **[Open the calculator](https://habibamezguich.github.io/ab-test-calculator/)**
 
 Two pages never convert at exactly the same rate. This calculator says whether the difference in an A/B test is real or could be luck, in words a whole team can understand.
