@@ -20,6 +20,7 @@ Two pages never convert at exactly the same rate. This calculator says whether t
 - Two-sided z-test on two conversion rates. A winner is named below a 5% chance of seeing such a gap by luck.
 - A 95% range for the real difference.
 - No winner while a version has fewer than 10 conversions.
+- A warning when the visitors are not split evenly (below a 0.1% chance for a half and half test).
 - Visitors needed: 95% confidence and 80% power.
 
 Checking every day and stopping at the first good result makes false winners more likely. Choose the number of visitors first.
