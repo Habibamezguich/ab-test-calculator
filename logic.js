@@ -36,6 +36,9 @@
     return Math.ceil(((1.959964 + 0.841621) ** 2 * (rate * (1 - rate) + target * (1 - target))) / (target - rate) ** 2);
   }
 
+  /* Days needed when the visitors of a page are split between two versions. */
+  const testDays = (perVersion, daily) => (perVersion > 0 && daily > 0 ? Math.ceil((perVersion * 2) / daily) : null);
+
   /* A test as the end of a web address, and back: #a=2400,96&b=2380,131 */
   const toHash = ({ visitorsA, ordersA, visitorsB, ordersB }) => `#a=${visitorsA},${ordersA}&b=${visitorsB},${ordersB}`;
   function fromHash(hash) {
@@ -45,6 +48,6 @@
     return { visitorsA, ordersA, visitorsB, ordersB };
   }
 
-  const api = { normal, compare, visitorsNeeded, toHash, fromHash };
+  const api = { normal, compare, visitorsNeeded, testDays, toHash, fromHash };
   if (typeof module !== "undefined") module.exports = api; else root.ABTest = api;
 })(globalThis);

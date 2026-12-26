@@ -22,13 +22,15 @@ function showTest() {
 }
 function showPlan() {
   const n = ABTest.visitorsNeeded(value("rate") / 100, value("lift") / 100);
+  const days = ABTest.testDays(n, value("daily"));
   $("need").replaceChildren();
+  $("days").textContent = !days ? "" : days < 7 ? `That is ${days} ${days === 1 ? "day" : "days"} of traffic. Run it for a full week anyway, because weekdays and weekends differ.` : `That is about ${whole(days)} days.${days > 60 ? " This is long: look for a bigger improvement or test a busier page." : ""}`;
   if (!n) { $("need").textContent = "These two numbers do not work together. Try a smaller improvement."; return; }
   const b = document.createElement("b"); b.textContent = `${whole(n)} visitors per version`;
   $("need").append("You need about ", b, `, ${whole(n * 2)} in total. Decide this before the test and do not stop at the first good day.`);
 }
 $("test").addEventListener("input", showTest); $("test").addEventListener("submit", (e) => e.preventDefault());
-$("rate").addEventListener("input", showPlan); $("lift").addEventListener("input", showPlan);
+$("rate").addEventListener("input", showPlan); $("lift").addEventListener("input", showPlan); $("daily").addEventListener("input", showPlan);
 function openShared() {
   const shared = ABTest.fromHash(location.hash);
   if (shared) for (const id of FIELDS) $(id).value = shared[id];
