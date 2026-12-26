@@ -1,0 +1,41 @@
+/* The statistics behind the page. No page code here, so the tests can run it alone. */
+(function (root) {
+  /* Share of a normal curve below z (Abramowitz and Stegun 7.1.26, error under 0.0000002). */
+  function normal(z) {
+    const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+    const erf = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return z < 0 ? (1 - erf) / 2 : (1 + erf) / 2;
+  }
+
+  function problem({ visitorsA, ordersA, visitorsB, ordersB }) {
+    const all = [visitorsA, ordersA, visitorsB, ordersB];
+    if (all.some((n) => !Number.isInteger(n) || n < 0)) return "Please enter whole numbers.";
+    if (!visitorsA || !visitorsB) return "Each version needs at least one visitor.";
+    if (ordersA > visitorsA || ordersB > visitorsB) return "A version cannot have more conversions than visitors.";
+    return "";
+  }
+
+  /* Two-sided test on two conversion rates, with a 95% range for the difference. */
+  function compare(input) {
+    const error = problem(input);
+    if (error) return { error };
+    const { visitorsA: nA, ordersA: cA, visitorsB: nB, ordersB: cB } = input;
+    const a = cA / nA, b = cB / nB, both = (cA + cB) / (nA + nB);
+    const spread = Math.sqrt(both * (1 - both) * (1 / nA + 1 / nB));
+    const z = spread ? (b - a) / spread : 0, chance = 2 * (1 - normal(Math.abs(z)));
+    const margin = 1.96 * Math.sqrt((a * (1 - a)) / nA + (b * (1 - b)) / nB);
+    const few = Math.min(cA, cB, nA - cA, nB - cB) < 10;
+    const sure = !few && chance < 0.05;
+    return { a, b, lift: a ? (b - a) / a : null, chance, low: b - a - margin, high: b - a + margin, few, verdict: few ? "early" : sure ? (b > a ? "B" : "A") : "open" };
+  }
+
+  /* Visitors needed per version to notice a given change: 95% confidence, 80% power. */
+  function visitorsNeeded(rate, lift) {
+    const target = rate * (1 + lift);
+    if (!(rate > 0 && rate < 1) || !(target > 0 && target < 1) || !lift) return null;
+    return Math.ceil(((1.959964 + 0.841621) ** 2 * (rate * (1 - rate) + target * (1 - target))) / (target - rate) ** 2);
+  }
+
+  const api = { normal, compare, visitorsNeeded };
+  if (typeof module !== "undefined") module.exports = api; else root.ABTest = api;
+})(globalThis);

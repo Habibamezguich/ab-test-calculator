@@ -1,0 +1,22 @@
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 800;font-display:swap;src:url(schibsted.woff2) format("woff2")}
+:root{--ink:#1b2a41;--text:#3a4a5f;--blue:#405c86;--brown:#77462f;--mint:#d3ebe1}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--mint);color:var(--text);font:400 18px/1.5 "Schibsted Grotesk","Segoe UI",sans-serif}
+main{width:min(980px,100% - 40px);margin:auto;padding:56px 0 32px}
+h1,h2,legend{color:var(--ink);letter-spacing:-.025em}h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em}
+.lead{max-width:56ch;margin-top:16px;font-size:21px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+fieldset{min-width:0;border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}legend{padding:0 0 8px;font-size:24px;font-weight:700}
+form label{font-size:16px;font-weight:600}
+input{width:100%;margin-top:4px;padding:12px 14px;border:1.5px solid #9dbdb0;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:24px;line-height:1.2}
+:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.answer{margin-top:24px;padding:36px 40px 40px;border-radius:18px;background:#22344f;color:#d0dbea}
+.answer h2{color:#fff;font-size:clamp(32px,4.6vw,50px);line-height:1.08}.answer p{max-width:62ch;margin-top:12px}
+.answer[data-verdict=B] h2,.answer[data-verdict=A] h2{color:#ffc9ad}
+.bars{display:grid;gap:12px;margin-top:28px}.bars div{display:grid;grid-template-columns:24px 1fr 84px;align-items:center;gap:14px;color:#fff;font-size:20px;font-weight:700}.bars b{text-align:right}
+.bars i{height:34px;border-radius:6px;background:#a5b7cf;transform:scaleX(var(--w,0));transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}#barB{background:#ffc9ad}
+.plan{margin-top:52px}.plan h2{font-size:32px}.plan p{margin-top:14px}.ask{font-size:21px;line-height:2.1}.ask label{white-space:nowrap}.ask input{display:inline-block;width:92px;margin:0 4px 0 0;padding:6px 10px;font-size:20px}
+#need b{color:var(--ink);font-size:24px}
+footer{margin-top:48px;font-size:15px}a{color:var(--ink)}
+@media(max-width:700px){form{grid-template-columns:1fr}.answer{padding:26px 22px}main{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){.bars i{transition:none}}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Did version B really win? A/B test calculator</title>
+  <meta name="description" content="Enter the visitors and conversions of an A/B test and get a clear answer, in plain words.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Did version B really win?</h1>
+    <p class="lead">Two pages never convert at exactly the same rate. Enter your test to see if the difference is real or could be luck.</p>
+    <form id="test">
+      <fieldset><legend>Version A</legend>
+        <label>Visitors<input id="visitorsA" type="number" min="1" step="1" inputmode="numeric" value="2400"></label>
+        <label>Conversions<input id="ordersA" type="number" min="0" step="1" inputmode="numeric" value="96"></label>
+      </fieldset>
+      <fieldset><legend>Version B</legend>
+        <label>Visitors<input id="visitorsB" type="number" min="1" step="1" inputmode="numeric" value="2380"></label>
+        <label>Conversions<input id="ordersB" type="number" min="0" step="1" inputmode="numeric" value="131"></label>
+      </fieldset>
+    </form>
+    <section class="answer" id="answer" aria-live="polite">
+      <h2 id="verdict"></h2>
+      <p id="why"></p>
+      <div class="bars" id="bars">
+        <div><span>A</span><i id="barA"></i><b id="rateA"></b></div>
+        <div><span>B</span><i id="barB"></i><b id="rateB"></b></div>
+      </div>
+    </section>
+    <section class="plan">
+      <h2>Before you start a test</h2>
+      <p class="ask">My page converts <label><input id="rate" type="number" min="0.1" max="99" step="0.1" value="4" aria-label="Current conversion rate in percent">%</label> of visitors and I want to notice an improvement of <label><input id="lift" type="number" min="1" max="500" step="1" value="20" aria-label="Improvement to notice in percent">%</label></p>
+      <p id="need" aria-live="polite"></p>
+    </section>
+    <footer>A personal project by <a href="https://habiba-mezguich-portfolio.pages.dev">Habiba Mezguich</a>. The numbers shown at the start are invented.</footer>
+  </main>
+  <script src="logic.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>
