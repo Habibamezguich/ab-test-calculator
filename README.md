@@ -13,6 +13,8 @@ Two pages never convert at exactly the same rate. This calculator says whether t
 - **After a test:** did A or B win, is it still open, or is it too early to say?
 - **Before a test:** how many visitors do you need to notice the improvement you hope for?
 
+"Copy a link to this result" gives you a link that opens on the same numbers, to share with your team.
+
 ## The method
 
 - Two-sided z-test on two conversion rates. A winner is named below a 5% chance of seeing such a gap by luck.
