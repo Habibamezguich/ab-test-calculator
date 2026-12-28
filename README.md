@@ -29,7 +29,7 @@ Checking every day and stopping at the first good result makes false winners mor
 
 Three small files, no installation: `logic.js` holds the rules, `page.js` the page and `tests/` the checks. Open `index.html` in a browser, or run the tests with `node --test`.
 
-Personal project, vibe coded with Claude. The numbers shown at the start are invented.
+Personal project, built with Claude (AI-assisted development). The numbers shown at the start are invented.
 
 ## Licence
 
